@@ -1,0 +1,34 @@
+   Compiling secure-net-ids v0.1.0 (/mnt/samsung/RUST/secure-net-ids)
+error[E0433]: cannot find `ring` in `crypto`
+  --> src/bin/client.rs:20:21
+   |
+20 |     rustls::crypto::ring::default_provider()
+   |                     ^^^^ could not find `ring` in `crypto`
+   |
+note: found an item that was configured out
+  --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.46/src/crypto/mod.rs:26:9
+   |
+25 | #[cfg(feature = "ring")]
+   |       ---------------- the item is gated behind the `ring` feature
+26 | pub mod ring;
+   |         ^^^^
+
+error[E0433]: cannot find `ring` in `crypto`
+  --> src/bin/server.rs:38:21
+   |
+38 |     rustls::crypto::ring::default_provider()
+   |                     ^^^^ could not find `ring` in `crypto`
+   |
+note: found an item that was configured out
+  --> /home/n/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.46/src/crypto/mod.rs:26:9
+   |
+25 | #[cfg(feature = "ring")]
+   |       ---------------- the item is gated behind the `ring` feature
+26 | pub mod ring;
+   |         ^^^^
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `secure-net-ids` (bin "client") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `secure-net-ids` (bin "server" test) due to 1 previous error
+error: could not compile `secure-net-ids` (bin "server") due to 1 previous error

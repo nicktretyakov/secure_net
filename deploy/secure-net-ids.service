@@ -1,0 +1,29 @@
+[Unit]
+Description=ML-Powered Network Anomaly Detector (IDS/IPS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=netids
+Group=netids
+WorkingDirectory=/opt/secure-net-ids
+
+Environment="WHITELIST_PATH=/etc/secure-net-ids/whitelist.txt"
+Environment="RUST_LOG=info"
+Environment="LOG_FORMAT=json"
+
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+
+ExecStart=/opt/secure-net-ids/ids_sniffer eth0
+
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

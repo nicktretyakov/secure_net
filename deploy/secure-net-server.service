@@ -1,0 +1,30 @@
+[Unit]
+Description=Secure Async TLS & HMAC Telemetry Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=netids
+Group=netids
+WorkingDirectory=/opt/secure-net-ids
+
+Environment="SECRET_KEY_PATH=/etc/secure-net-ids/secret.key"
+Environment="TLS_CERT_PATH=/etc/secure-net-ids/certs/server_cert.pem"
+Environment="TLS_KEY_PATH=/etc/secure-net-ids/certs/server_key.pem"
+Environment="RUST_LOG=info"
+Environment="LOG_FORMAT=json"
+
+ExecStart=/opt/secure-net-ids/server
+ExecReload=/bin/kill -HUP $MAINPID
+
+Restart=always
+RestartSec=3
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/secure-net-ids
+
+[Install]
+WantedBy=multi-user.target

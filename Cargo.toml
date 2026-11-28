@@ -1,0 +1,25 @@
+[package]
+name = "secure-net-ids"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+tokio-rustls = "0.26"
+rustls = { version = "0.23", features = ["ring"] }
+rustls-pemfile = "2"
+ring = "0.17"
+
+ort = "2.0.0-rc.15"
+ndarray = "0.17"
+rayon = "1.10"
+
+pcap = "2.2"
+etherparse = "0.16"
+ipnet = "2.10"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter", "time"] }
+
+[dev-dependencies]
+rcgen = "0.13"
